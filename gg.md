@@ -13,7 +13,8 @@
 * Clone repos
   * If there is a problem with npm install in terms of creds, setup ssh key on your github
     * https://www.inmotionhosting.com/support/server/ssh/how-to-add-ssh-keys-to-your-github-account/
-* Npm install 
+* Npm install
+  * `npm i` 
 * Node index.js (your server is up and running)
   * If there is a problem of dbpath not found - create a directory /db/data
 * Install following VS Code plugins <br>
@@ -45,12 +46,16 @@
         * **Authentication DB**: myHQApp
       * Once you are done with these, save the connection and now you can be able to connect to the prod database
 
-* Add database in robo3t - http://localhost: 12345
-* Add database in robo3t - http://localhost: 12345
-* Copy Following tables to the local database from the prod database
-  * amenity, city, locality, priceplan, region, workspace tables (flexi workspace, dedicated workspace, flexi inventory)
+
 * Import database:
+   * copy amenity, city, locality, priceplan, region, workspace tables (flexiworkspace, dedicatedworkspace, flexiinventory) tables
    * Set node environment - **NODE_ENV=development ./standalone/prod_db_sync.js**
    * enter development
    * enter the names of database tables you want to fetch <br>
       ***Ensure that mongodb is active*** - (sudo systemctl status mongodb)
+* Postman Setup
+  * Download Postman
+    * https://www.postman.com/downloads/
+  * Login in to the Postman using the following credentials
+    * **Email**: tech@myhq.in
+    * **Password**: 1234567890
