@@ -18,8 +18,37 @@
   * If there is a problem of dbpath not found - create a directory /db/data
 * Install following VS Code plugins <br>
    <img src="https://user-images.githubusercontent.com/76965791/104437943-6bbe3080-55b5-11eb-89e0-ded6eead7e5c.png" width="450" height="300" />
-* Install robo3t
+* Install Studio 3T
+  * https://studio3t.com/download-studio3t-free
+* Connect Studio 3T to the databases
+  * https://studio3t.com/knowledge-base/articles/connect-to-mongodb/
+  * Connect with **local** database
+    * Using Paste Your connection string or URI option
+      * **Local databaseURI** = mongodb://localhost:12345/myHQAppDev
+  * Connect with **qa** database
+    * Using Paste Your connection string or URI option
+      * **qa databaseURI** = mongodb://db-qa:myHQ123@128.199.235.132:12345/myHQAppDev
+  * Connect with **prod** database
+    * While connecting to the prod database you should only choose the Manually configure my connection setting option since we do only 
+      have read-only permission
+    * Once you select the Manually configure connection setting option a dialog box opens up
+      * Under the Server tab put the following things
+        * **Connection name**: db-prod
+        * **Connection group** : <root level>
+        * **Connection Type** : Standalone
+        * **Server**: 206.189.32.180
+        * **Port**: 12345
+      * Now go under the **Authentication** Tab and put the following things
+        * **Authentication Mode**: Legacy(SCRMA-SHA-1)
+        * **User name**: myhq01
+        * **Password**: myhq123
+        * **Authentication DB**: myHQApp
+      * Once you are done with these, save the connection and now you can be able to connect to the prod database
+
 * Add database in robo3t - http://localhost: 12345
+* Add database in robo3t - http://localhost: 12345
+* Copy Following tables to the local database from the prod database
+  * amenity, city, locality, priceplan, region, workspace tables (flexi workspace, dedicated workspace, flexi inventory)
 * Import database:
    * Set node environment - **NODE_ENV=development ./standalone/prod_db_sync.js**
    * enter development
